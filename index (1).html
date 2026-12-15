@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="瓦罐湯手冊" />
+  <meta name="theme-color" content="#8c2d19" />
+  <title>台南南區商用江西瓦罐湯｜手機營運手冊</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%238c2d19'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%8D%B2%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%238c2d19'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%8D%B2%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #fdf8f3; --card: #ffffff; --primary: #8c2d19; --primary-light: #fff3e6;
+      --accent: #c2410c; --text: #1c1917; --muted: #57534e; --border: #e7d8c9;
+      --success: #15803d; --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 44px; }
+    header { background: linear-gradient(135deg, #8c2d19, #b43e1b); color: #fff; padding: 12px 14px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    header h1 { margin: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    header p { margin: 2px 0 0; font-size: 11px; color: #fed7aa; }
+    .shortcut-btn { background: #fff3e6; color: #8c2d19; border: 1px solid #fdba74; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .tab-bar { display: flex; background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 54px; z-index: 99; overflow-x: auto; }
+    .tab-btn { flex: 1; min-width: 58px; padding: 10px 4px; border: none; background: none; font-size: 12.5px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer; }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: var(--primary-light); }
+    .container { padding: 12px; max-width: 640px; margin: 0 auto; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--primary); margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px dashed #e5cbb3; display: flex; justify-content: space-between; align-items: center; }
+    .badge { font-size: 11px; background: var(--primary-light); color: var(--primary); padding: 2px 8px; border-radius: 999px; border: 1px solid #fdba74; }
+    ul.spec-list { margin: 0; padding-left: 18px; font-size: 13.5px; }
+    ul.spec-list li { margin-bottom: 5px; }
+    .highlight { color: var(--primary); font-weight: 700; }
+    .recipe-item { padding: 9px 0; border-bottom: 1px solid #f0e6dc; }
+    .recipe-item:last-child { border-bottom: none; }
+    .recipe-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .recipe-name { font-size: 14px; font-weight: 700; }
+    .mini-btn { padding: 4px 8px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #fdba74; background: var(--primary-light); color: var(--primary); cursor: pointer; }
+    .mini-btn.calc { background: #ecfdf5; border-color: #86efac; color: var(--success); }
+    .mini-btn.del { background: #fef2f2; border-color: #fca5a5; color: var(--danger); }
+    .form-group { margin-bottom: 9px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #d6c5b3; border-radius: 8px; font-size: 13.5px; font-family: inherit; }
+    textarea { min-height: 88px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-primary { width: 100%; padding: 10px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { width: 100%; padding: 9px; background: var(--primary-light); color: var(--primary); border: 1px solid #fdba74; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .delivery-card { background: #fffaf5; border: 1px solid #f3dec8; border-radius: 10px; padding: 10px; margin-bottom: 9px; }
+    .delivery-inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 6px 0; }
+    .profit-bar { font-size: 12px; font-weight: 700; color: var(--success); background: #ecfdf5; padding: 4px 8px; border-radius: 6px; display: flex; justify-content: space-between; }
+    .profit-bar.warn { color: var(--danger); background: #fef2f2; }
+    .stock-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #f0e6dc; font-size: 13px; }
+    .stock-row label { display: flex; align-items: center; gap: 8px; flex: 1; }
+    .stock-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); }
+    .calc-box { background: #fff7ed; border: 1px solid #fdba74; border-radius: 10px; padding: 10px; margin-top: 10px; }
+    .calc-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 13.5px; border-bottom: 1px dashed #fed7aa; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.show { display: flex; }
+    .modal-box { background: #fff; border-radius: 12px; padding: 16px; width: 100%; max-width: 420px; max-height: 88vh; overflow-y: auto; }
+    #toast { visibility: hidden; background: #1c1917; color: #fff; padding: 9px 16px; border-radius: 8px; position: fixed; z-index: 999; left: 50%; bottom: 20px; transform: translateX(-50%); font-size: 13px; }
+    #toast.show { visibility: visible; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="flex:1;min-width:0;">
+      <h1 id="hdr-name">🍲 台南南區江西瓦罐湯</h1>
+      <p id="hdr-sub">大同路／大林國宅外帶專用・隨身手冊</p>
+    </div>
+    <button type="button" class="shortcut-btn" onclick="openInstallModal()">📲 加桌面捷徑</button>
+  </header>
+
+  <nav class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="t-menu" onclick="switchTab('t-menu')">1.菜單</button>
+    <button type="button" class="tab-btn" data-tab="t-prep" onclick="switchTab('t-prep')">2.做法</button>
+    <button type="button" class="tab-btn" data-tab="t-deliv" onclick="switchTab('t-deliv')">3.外送</button>
+    <button type="button" class="tab-btn" data-tab="t-order" onclick="switchTab('t-order')">4.叫貨</button>
+    <button type="button" class="tab-btn" data-tab="t-calc" onclick="switchTab('t-calc')">5.試算</button>
+    <button type="button" class="tab-btn" data-tab="t-set" onclick="switchTab('t-set')">6.設定</button>
+  </nav>
+
+  <div class="container">
+    <div id="t-menu" class="tab-content active">
+      <div class="card">
+        <div class="card-title"><span>🏺 全店菜單與主食組合</span><span class="badge" id="menu-badge">共 10 款</span></div>
+        <div id="menu-list"></div>
+        <div class="grid-2" style="margin-top:10px;">
+          <button type="button" class="btn-primary" onclick="copyAllMenu()">📋 複製外送菜單</button>
+          <button type="button" class="btn-secondary" onclick="resetMenu()">🔄 恢復預設菜單</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>➕ 新增自訂品項</span><span class="badge">同步外送與試算</span></div>
+        <div class="form-group"><label>品項名稱</label><input type="text" id="n-name" placeholder="例：鳳梨苦瓜軟骨排骨湯" /></div>
+        <div class="grid-2">
+          <div class="form-group"><label>店內售價(元)</label><input type="number" id="n-price" value="75" /></div>
+          <div class="form-group"><label>總成本(元)</label><input type="number" id="n-cost" value="33" step="0.1" /></div>
+        </div>
+        <div class="form-group"><label>配方克數說明</label><input type="text" id="n-detail" placeholder="例：軟骨排骨75g＋苦瓜35g＋蔭鳳梨15g＋高湯240ml" /></div>
+        <button type="button" class="btn-primary" onclick="addMenu()">確認新增品項</button>
+      </div>
+    </div>
+
+    <div id="t-prep" class="tab-content">
+      <div class="card">
+        <div class="card-title"><span>🍚 億冠豬油拌飯極簡做法 (50碗量)</span><span class="badge">成本約10.5元/碗</span></div>
+        <ul class="spec-list">
+          <li><strong>蔥香豬油 (800ml)</strong>：億冠100%純豬油 <span class="highlight">800g</span> 微火融化至 80°C 關火，倒入鄭記油蔥酥 <span class="highlight">160g</span> 拌勻逼香放涼。</li>
+          <li><strong>台南甘甜醬汁 (1,250ml)</strong>：熱開水 350ml 融化二砂糖 35g ＋ 東成醬油 450ml ＋ 東成(或大芳)醬油膏 450ml 冷調拌勻。</li>
+          <li><strong>煮飯比例</strong>：台南11號米水比 <span class="highlight">1 : 1.05</span>，煮熟悶15分撥鬆。</li>
+          <li><strong>10秒出餐</strong>：200g熱飯 → 淋蔥香豬油 <span class="highlight">15ml</span> → 淋甘甜醬汁 <span class="highlight">25ml</span> → 放黃蘿蔔片。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>🔥 10L清澈基底高湯與熟主料</span><span class="badge">烹飪與瓦罐分離</span></div>
+        <ul class="spec-list">
+          <li><strong>10L基底高湯</strong>：水12L ＋ 去皮雞骨架2kg ＋ 豬大骨1.2kg ＋ 薑80g ＋ 米酒80ml ＋ <span class="highlight">鹽32g ＋ 冰糖25g</span>（微滾90分過濾）。</li>
+          <li><strong>軟骨排骨 3kg</strong>：75°C跑活水5分 → 壓力鍋＋高湯2L，<span class="highlight">上汽壓22分</span>至骨肉分離。</li>
+          <li><strong>梅花瘦肉 2.5kg</strong>：75°C跑活水5分 → 壓力鍋＋高湯1.5L，<span class="highlight">上汽壓18分</span>。</li>
+          <li><strong>去骨雞腿丁 2.5kg</strong>：不進壓力鍋，入85°C熱高湯<span class="highlight">熄火悶熟12分</span>撈起。</li>
+          <li><strong>雙菇原汁 1L</strong>：乾香菇150g ＋ 茶樹菇150g ＋ 水1.5L 小火煮40分濃縮。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>⏱️ 開店前60分鐘單人時間軸</span><span class="badge">09:30 - 10:30</span></div>
+        <ul class="spec-list">
+          <li><strong>09:30</strong>：大湯鍋熬骨湯；肉類75°C跑活水；小鍋熬雙菇原汁；洗米煮飯。</li>
+          <li><strong>09:45</strong>：排骨瘦肉進壓力鍋壓22分；開水浴台85°C；融億冠豬油調拌飯醬汁。</li>
+          <li><strong>10:10</strong>：壓力鍋洩壓撈肉；大鍋熄火悶雞腿丁12分；高湯過濾加鹽糖調味。</li>
+          <li><strong>10:25</strong>：首批15罐動態組裝入水浴台保溫，10:30準時開賣。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="t-deliv" class="tab-content">
+      <div class="card">
+        <div class="card-title"><span>🛵 單品獨立外送抽成聯動</span><span class="badge">即時同步試算</span></div>
+        <div id="deliv-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>📢 平台置頂防客訴公告（可編輯）</span></div>
+        <div class="form-group"><textarea id="deliv-note" oninput="saveNote()"></textarea></div>
+        <button type="button" class="btn-primary" onclick="copyText('deliv-note','置頂公告已複製！')">📋 複製公告文案</button>
+      </div>
+    </div>
+
+    <div id="t-order" class="tab-content">
+      <div class="card">
+        <div class="card-title"><span>📦 打烊庫存勾選叫貨器 (20:00)</span><span class="badge">勾選自動彙整</span></div>
+        <div id="stock-list">
+          <div class="stock-row"><label><input type="checkbox" value="豬軟骨排骨(切3cm小塊) 5kg" /> 軟骨排骨 (&lt;2.5kg)</label><span class="highlight">補 5kg</span></div>
+          <div class="stock-row"><label><input type="checkbox" value="國產去骨雞腿丁(2.5cm) 4kg" /> 去骨雞腿丁 (&lt;2kg)</label><span class="highlight">補 4kg</span></div>
+          <div class="stock-row"><label><input type="checkbox" value="豬梅花瘦肉(切2.5cm塊) 3kg" /> 梅花瘦肉 (&lt;1.5kg)</label><span class="highlight">補 3kg</span></div>
+          <div class="stock-row"><label><input type="checkbox" value="去皮熬湯雞骨架 4kg" /> 去皮雞骨架 (&lt;2kg)</label><span class="highlight">補 4kg</span></div>
+          <div class="stock-row"><label><input type="checkbox" value="新鮮吐沙蛤蜊 3斤" /> 新鮮蛤蜊 (&lt;1.5斤)</label><span class="highlight">補 3斤</span></div>
+          <div class="stock-row"><label><input type="checkbox" value="億冠100%純豬油 1桶" /> 億冠純豬油 (&lt;2kg)</label><span class="highlight">補 1桶</span></div>
+          <div class="stock-row"><label><input type="checkbox" value="東成醬油+東成醬油膏 各2大瓶" /> 東成醬油/油膏 (&lt;1瓶)</label><span class="highlight">各補 2瓶</span></div>
+          <div class="stock-row"><label><input type="checkbox" value="鄭記油蔥酥 1袋(3斤)" /> 油蔥酥 (&lt;0.5斤)</label><span class="highlight">補 1袋</span></div>
+          <div class="stock-row"><label><input type="checkbox" value="750ml耐熱PP碗+封口膜 1箱(500組)" /> 750ml防漏碗膜 (&lt;100組)</label><span class="highlight">補 1箱</span></div>
+        </div>
+        <button type="button" class="btn-primary" style="margin-top:8px;" onclick="copyStockOrder()">📋 複製明日 LINE 叫貨清單</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>💬 食品原料行 LINE 詢價模板（含億冠/東成/油蔥酥）</span></div>
+        <div class="form-group"><textarea id="tpl-food" oninput="saveTpl()"></textarea></div>
+        <button type="button" class="btn-primary" onclick="copyText('tpl-food','食品原料行詢價已複製！')">📋 複製食品原料行詢價</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>💬 肉品分切廠 LINE 詢價模板</span></div>
+        <div class="form-group"><textarea id="tpl-meat" oninput="saveTpl()"></textarea></div>
+        <button type="button" class="btn-primary" onclick="copyText('tpl-meat','肉品廠詢價已複製！')">📋 複製肉品廠詢價</button>
+      </div>
+    </div>
+
+    <div id="t-calc" class="tab-content">
+      <div class="card">
+        <div class="card-title"><span>🧮 單品毛利與外送抽成同步試算</span><span class="badge">自動回寫品項</span></div>
+        <div class="form-group"><label>選擇品項（與菜單、外送即時同步）</label><select id="c-select" onchange="loadCalc()"></select></div>
+        <div class="grid-2">
+          <div class="form-group"><label>真實總成本(元)</label><input type="number" id="c-cost" step="0.1" oninput="syncCalc()" /></div>
+          <div class="form-group"><label>店內售價(元)</label><input type="number" id="c-price" oninput="syncCalc()" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label>此品項外送抽成(%)</label><input type="number" id="c-comm" step="0.5" oninput="syncCalc()" /></div>
+          <div class="form-group"><label>外送平台售價(元)</label><input type="number" id="c-dprice" oninput="syncCalc()" /></div>
+        </div>
+        <div class="calc-box" id="c-summary"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>📊 全店品項外送損益總覽</span></div>
+        <div id="c-overview"></div>
+      </div>
+    </div>
+
+    <div id="t-set" class="tab-content">
+      <div class="card">
+        <div class="card-title"><span>🏪 店鋪基本資料</span></div>
+        <div class="form-group"><label>店鋪名稱</label><input type="text" id="s-name" /></div>
+        <div class="form-group"><label>商圈地址</label><input type="text" id="s-addr" /></div>
+        <button type="button" class="btn-primary" onclick="saveShop()">💾 儲存並同步店鋪資料</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>💾 一鍵匯出／匯入儲存（換機備份）</span></div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button type="button" class="btn-primary" onclick="exportJson()">📥 下載備份檔(.json)</button>
+          <button type="button" class="btn-secondary" onclick="copyJson()">📤 複製備份代碼</button>
+        </div>
+        <div class="form-group">
+          <label>貼上備份代碼還原資料</label>
+          <textarea id="imp-area" placeholder="在此貼上備份代碼..." style="min-height:60px;"></textarea>
+        </div>
+        <button type="button" class="btn-secondary" onclick="importJson()">🔄 一鍵匯入還原</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="modal-box">
+      <div class="card-title"><span>✏️ 編輯品項</span><button type="button" class="mini-btn" onclick="closeModal('edit-modal')">關閉</button></div>
+      <input type="hidden" id="e-id" />
+      <div class="form-group"><label>名稱</label><input type="text" id="e-name" /></div>
+      <div class="grid-2">
+        <div class="form-group"><label>店內售價</label><input type="number" id="e-price" /></div>
+        <div class="form-group"><label>總成本</label><input type="number" id="e-cost" step="0.1" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label>外送抽成(%)</label><input type="number" id="e-comm" step="0.5" /></div>
+        <div class="form-group"><label>外送售價</label><input type="number" id="e-dprice" /></div>
+      </div>
+      <div class="form-group"><label>配方說明</label><input type="text" id="e-detail" /></div>
+      <button type="button" class="btn-primary" onclick="saveEdit()">💾 儲存修改</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="inst-modal">
+    <div class="modal-box">
+      <div class="card-title"><span>📲 GitHub Pages 上架與桌面捷徑</span><button type="button" class="mini-btn" onclick="closeModal('inst-modal')">關閉</button></div>
+      <div style="font-size:13.5px;">
+        <p><strong>1. 上傳至 GitHub：</strong>建立公開倉庫（如 <code>dalin-soup</code>）→ 點擊 <code>uploading an existing file</code> → 上傳此 <strong>index.html</strong> 並按 Commit。</p>
+        <p><strong>2. 開啟網址：</strong>進 Settings → Pages → Branch 選 <code>main</code> 按 Save，等待 1 分鐘取得 <code>https://...github.io/dalin-soup/</code> 網址。</p>
+        <p><strong>3. 加到桌面：</strong>用手機瀏覽器打開上述 <code>https://</code> 網址，點「加到主畫面」即成獨立 App！</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">已完成！</div>
+
+  <script>
+    const KEY = "tainan_waguantang_github_v2";
+    const DEF_ITEMS = [
+      { id: "i1", name: "淮山蓮子軟骨排骨湯", price: 75, cost: 33.2, commission: 35, deliveryPrice: 115, detail: "軟骨排骨75g＋熟山藥30g＋白蓮子6顆＋紅棗1顆＋高湯260ml" },
+      { id: "i2", name: "剝皮辣椒蛤蜊雞腿湯", price: 75, cost: 32.3, commission: 35, deliveryPrice: 115, detail: "嫩雞腿丁70g＋剝皮辣椒15g＋辣椒原汁10ml＋高湯250ml（點單加生蛤蜊4顆）" },
+      { id: "i3", name: "雙菇茶樹菇瘦肉瓦罐湯", price: 70, cost: 30.6, commission: 35, deliveryPrice: 105, detail: "梅花瘦肉65g＋熟雙菇25g＋雙菇原汁30ml＋玉竹2片＋高湯230ml" },
+      { id: "i4", name: "剝皮辣椒軟骨排骨湯", price: 75, cost: 32.0, commission: 35, deliveryPrice: 115, detail: "軟骨排骨75g＋剝皮辣椒18g＋辣椒原汁10ml＋紅棗1顆＋高湯250ml" },
+      { id: "i5", name: "淮山蓮子去骨雞腿湯", price: 75, cost: 31.5, commission: 35, deliveryPrice: 115, detail: "嫩雞腿丁70g＋熟山藥30g＋白蓮子6顆＋枸杞8粒＋高湯260ml" },
+      { id: "i6", name: "香菇蛤蜊去骨雞腿湯", price: 75, cost: 32.5, commission: 35, deliveryPrice: 115, detail: "嫩雞腿丁70g＋熟香菇1.5朵＋雙菇原汁15ml＋薑絲3g＋高湯250ml（點單加蛤蜊4顆）" },
+      { id: "i7", name: "茶樹菇軟骨排骨湯", price: 75, cost: 32.8, commission: 35, deliveryPrice: 115, detail: "軟骨排骨75g＋熟茶樹菇22g＋雙菇原汁20ml＋紅棗1顆＋高湯240ml" },
+      { id: "i8", name: "雙菇淮山瘦肉瓦罐湯", price: 70, cost: 30.8, commission: 35, deliveryPrice: 105, detail: "梅花瘦肉65g＋熟雙菇20g＋熟山藥25g＋雙菇原汁20ml＋高湯240ml" },
+      { id: "i9", name: "古早味億冠豬油拌飯", price: 35, cost: 10.5, commission: 35, deliveryPrice: 50, detail: "台南11號熱飯200g＋億冠蔥香豬油15ml＋東成甘甜醬汁25ml＋黃蘿蔔片" },
+      { id: "i10", name: "下班100元元氣組合餐", price: 100, cost: 50.5, commission: 35, deliveryPrice: 155, detail: "任選75元瓦罐湯1碗＋億冠豬油拌飯1碗＋季節燙青菜1份" }
+    ];
+
+    let state = {
+      shopName: "🍲 台南南區江西瓦罐湯",
+      shopAddr: "台南南區大同路二段（大林國宅周邊）",
+      items: JSON.parse(JSON.stringify(DEF_ITEMS)),
+      note: "★全店採用750ml耐高溫防漏封口碗出貨，外送騎車不灑湯！\n★排骨精選豬軟骨燉至骨肉分離、無碎骨，搭配億冠蔥香豬油拌飯超對味。",
+      tplFood: "您好，我們是位於台南南區（大同路／大林國宅周邊）的餐飲店家，想詢問以下營業用批發報價：\n1. 億冠 100% 純豬油（15kg桶裝與3kg裝單價）\n2. 東成醬油、東成醬油膏（1,600ml大瓶裝或5L桶裝整箱報價）\n3. 鄭記油蔥酥（營業用大袋裝每袋幾斤？批發價多少？）\n4. 乾茶樹菇、中小型乾香菇、去芯白蓮子、紅棗、枸杞、玉竹、3kg營業用剝皮辣椒\n請問配送至台南南區的免運門檻為何？謝謝！",
+      tplMeat: "您好，我們是台南南區餐飲店家，想詢問營業用肉品批發與分切代工報價：\n1. 去皮雞骨架（熬湯用剁開）\n2. 國產去骨雞腿肉（代工切2.5cm丁狀）\n3. 豬月眉軟骨或帶軟骨排骨頭（代工剁3cm小塊無碎骨）\n4. 豬梅花瘦肉（修清油脂切2.5cm方塊）\n請問每公斤批發價與台南南區免運門檻？謝謝！",
+      calcId: "i1"
+    };
+
+    function init() {
+      try {
+        const saved = localStorage.getItem(KEY);
+        if (saved) state = Object.assign(state, JSON.parse(saved));
+      } catch (e) {}
+      render();
+    }
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "show";
+      setTimeout(() => t.className = "", 2000);
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function render() {
+      document.getElementById("hdr-name").textContent = state.shopName;
+      document.getElementById("hdr-sub").textContent = state.shopAddr + "・隨身手冊";
+      document.getElementById("s-name").value = state.shopName;
+      document.getElementById("s-addr").value = state.shopAddr;
+      document.getElementById("menu-badge").textContent = "共 " + state.items.length + " 款";
+
+      document.getElementById("menu-list").innerHTML = state.items.map((it, i) => `
+        <div class="recipe-item">
+          <div class="recipe-header">
+            <div class="recipe-name">${i + 1}. ${it.name}（${it.price}元）</div>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="mini-btn calc" onclick="goCalc('${it.id}')">🧮試算</button>
+              <button type="button" class="mini-btn" onclick="openEdit('${it.id}')">編輯</button>
+              ${state.items.length > 1 ? `<button type="button" class="mini-btn del" onclick="delMenu('${it.id}')">刪</button>` : ""}
+            </div>
+          </div>
+          <div style="font-size:12.5px;color:#44403c;">${it.detail}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("deliv-list").innerHTML = state.items.map(it => {
+        const net = it.deliveryPrice * (1 - it.commission / 100);
+        const prof = net - it.cost;
+        const sug = Math.ceil((it.cost + 35) / Math.max(0.1, 1 - it.commission / 100));
+        return `
+          <div class="delivery-card">
+            <div style="display:flex;justify-content:space-between;font-size:13.5px;">
+              <strong>${it.name}</strong><span style="color:var(--muted);">店內${it.price} / 成本${it.cost}</span>
+            </div>
+            <div class="delivery-inputs">
+              <div><label style="font-size:11px;">抽成(%)</label><input type="number" step="0.5" value="${it.commission}" onchange="updDeliv('${it.id}','commission',this.value)" /></div>
+              <div><label style="font-size:11px;">外送售價</label><input type="number" value="${it.deliveryPrice}" onchange="updDeliv('${it.id}','deliveryPrice',this.value)" /></div>
+              <div><label style="font-size:11px;">保底賺35建議</label><input type="text" readonly value="${sug}元" style="background:#f5f5f4;" /></div>
+            </div>
+            <div class="profit-bar ${prof < 20 ? "warn" : ""}">
+              <span>扣抽成實收：${net.toFixed(1)}元</span><span>淨賺：${prof >= 0 ? "+" : ""}${prof.toFixed(1)}元</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("deliv-note").value = state.note;
+      document.getElementById("tpl-food").value = state.tplFood;
+      document.getElementById("tpl-meat").value = state.tplMeat;
+
+      const sel = document.getElementById("c-select");
+      sel.innerHTML = state.items.map(it => `<option value="${it.id}" ${it.id === state.calcId ? "selected" : ""}>${it.name}（抽成${it.commission}%）</option>`).join("");
+      loadCalc(false);
+
+      document.getElementById("c-overview").innerHTML = state.items.map(it => {
+        const prof = it.deliveryPrice * (1 - it.commission / 100) - it.cost;
+        return `<div class="stock-row" style="cursor:pointer;" onclick="goCalc('${it.id}')"><span><strong>${it.name}</strong> (抽${it.commission}%)</span><span style="font-weight:700;color:${prof >= 20 ? "var(--success)" : "var(--danger)"};">外送淨賺 ${prof >= 0 ? "+" : ""}${prof.toFixed(1)}元 ▸</span></div>`;
+      }).join("");
+    }
+
+    function addMenu() {
+      const name = document.getElementById("n-name").value.trim();
+      const price = parseFloat(document.getElementById("n-price").value) || 75;
+      const cost = parseFloat(document.getElementById("n-cost").value) || 33;
+      const detail = document.getElementById("n-detail").value.trim();
+      if (!name || !detail) return toast("請填寫名稱與配方！");
+      state.items.push({ id: "i" + Date.now(), name, price, cost, commission: 35, deliveryPrice: Math.ceil((cost + 35) / 0.65), detail });
+      document.getElementById("n-name").value = "";
+      document.getElementById("n-detail").value = "";
+      save(); render(); toast("已新增並同步全站！");
+    }
+
+    function delMenu(id) {
+      state.items = state.items.filter(i => i.id !== id);
+      if (state.calcId === id) state.calcId = state.items[0].id;
+      save(); render(); toast("已刪除品項");
+    }
+
+    function resetMenu() {
+      state.items = JSON.parse(JSON.stringify(DEF_ITEMS));
+      state.calcId = "i1";
+      save(); render(); toast("已恢復預設菜單");
+    }
+
+    function openEdit(id) {
+      const it = state.items.find(i => i.id === id);
+      if (!it) return;
+      document.getElementById("e-id").value = it.id;
+      document.getElementById("e-name").value = it.name;
+      document.getElementById("e-price").value = it.price;
+      document.getElementById("e-cost").value = it.cost;
+      document.getElementById("e-comm").value = it.commission;
+      document.getElementById("e-dprice").value = it.deliveryPrice;
+      document.getElementById("e-detail").value = it.detail;
+      document.getElementById("edit-modal").classList.add("show");
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("show"); }
+    function openInstallModal() { document.getElementById("inst-modal").classList.add("show"); }
+
+    function saveEdit() {
+      const it = state.items.find(i => i.id === document.getElementById("e-id").value);
+      if (!it) return;
+      it.name = document.getElementById("e-name").value.trim() || it.name;
+      it.price = parseFloat(document.getElementById("e-price").value) || 0;
+      it.cost = parseFloat(document.getElementById("e-cost").value) || 0;
+      it.commission = parseFloat(document.getElementById("e-comm").value) || 0;
+      it.deliveryPrice = parseFloat(document.getElementById("e-dprice").value) || 0;
+      it.detail = document.getElementById("e-detail").value.trim() || it.detail;
+      save(); render(); closeModal("edit-modal"); toast("已儲存並同步！");
+    }
+
+    function updDeliv(id, k, v) {
+      const it = state.items.find(i => i.id === id);
+      if (!it) return;
+      it[k] = parseFloat(v) || 0;
+      save(); render(); toast("已同步更新試算");
+    }
+
+    function saveNote() { state.note = document.getElementById("deliv-note").value; save(); }
+    function saveTpl() { state.tplFood = document.getElementById("tpl-food").value; state.tplMeat = document.getElementById("tpl-meat").value; save(); }
+
+    function goCalc(id) { state.calcId = id; save(); render(); switchTab("t-calc"); }
+
+    function loadCalc(shouldSave = true) {
+      const id = document.getElementById("c-select").value || state.calcId;
+      const it = state.items.find(i => i.id === id) || state.items[0];
+      state.calcId = it.id;
+      if (shouldSave) save();
+      document.getElementById("c-cost").value = it.cost;
+      document.getElementById("c-price").value = it.price;
+      document.getElementById("c-comm").value = it.commission;
+      document.getElementById("c-dprice").value = it.deliveryPrice;
+      renderCalcBox(it);
+    }
+
+    function syncCalc() {
+      const it = state.items.find(i => i.id === state.calcId);
+      if (!it) return;
+      it.cost = parseFloat(document.getElementById("c-cost").value) || 0;
+      it.price = parseFloat(document.getElementById("c-price").value) || 0;
+      it.commission = parseFloat(document.getElementById("c-comm").value) || 0;
+      it.deliveryPrice = parseFloat(document.getElementById("c-dprice").value) || 0;
+      save(); renderCalcBox(it);
+    }
+
+    function renderCalcBox(it) {
+      const sp = it.price - it.cost;
+      const sm = it.price > 0 ? (sp / it.price * 100) : 0;
+      const dn = it.deliveryPrice * (1 - it.commission / 100);
+      const dp = dn - it.cost;
+      const sug = Math.ceil((it.cost + 35) / Math.max(0.1, 1 - it.commission / 100));
+      document.getElementById("c-summary").innerHTML = `
+        <div class="calc-row"><span>店內淨賺 / 毛利率</span><strong style="color:var(--success);">+${sp.toFixed(1)}元 (${sm.toFixed(1)}%)</strong></div>
+        <div class="calc-row"><span>扣 ${it.commission}% 抽成後外送實收</span><strong>${dn.toFixed(1)}元</strong></div>
+        <div class="calc-row"><span>外送單碗真實淨賺</span><strong style="color:${dp >= 20 ? "var(--success)" : "var(--danger)"};">${dp >= 0 ? "+" : ""}${dp.toFixed(1)}元</strong></div>
+        <div class="calc-row"><span>保底賺 35 元建議外送價</span><strong style="color:var(--accent);">${sug}元</strong></div>
+      `;
+    }
+
+    function copyAllMenu() {
+      const list = state.items.map((it, i) => `${i + 1}. 【${it.name}】 $${it.deliveryPrice}\n   ${it.detail}`).join("\n\n");
+      copyRaw(`【${state.shopName}｜外送菜單】\n${state.note}\n\n${list}`, "全店外送菜單已複製！");
+    }
+
+    function copyStockOrder() {
+      const cs = document.querySelectorAll("#stock-list input:checked");
+      if (!cs.length) return toast("請先勾選缺貨項目！");
+      const txt = Array.from(cs).map((c, i) => `${i + 1}. ${c.value}`).join("\n");
+      copyRaw(`您好，這裡是【${state.shopName}】（${state.shopAddr}），明日叫貨清單：\n${txt}\n謝謝！`, "明日叫貨單已複製！");
+    }
+
+    function saveShop() {
+      state.shopName = document.getElementById("s-name").value.trim() || state.shopName;
+      state.shopAddr = document.getElementById("s-addr").value.trim() || state.shopAddr;
+      save(); render(); toast("店鋪資料已儲存！");
+    }
+
+    function exportJson() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" }));
+      a.download = "瓦罐湯與豬油拌飯手冊備份.json";
+      a.click();
+      toast("已下載備份檔！");
+    }
+
+    function copyJson() { copyRaw(JSON.stringify(state), "備份代碼已複製！"); }
+
+    function importJson() {
+      try {
+        const p = JSON.parse(document.getElementById("imp-area").value.trim());
+        if (!p || !Array.isArray(p.items)) throw 0;
+        state = Object.assign(state, p);
+        save(); render(); toast("備份資料已成功還原！");
+      } catch (e) { toast("備份代碼格式錯誤！"); }
+    }
+
+    function copyText(id, msg) { copyRaw(document.getElementById(id).value, msg); }
+    function copyRaw(txt, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(msg); } catch (e) { toast("請手動選取複製"); }
+      document.body.removeChild(ta);
+    }
+
+    init();
+  </script>
+</body>
+</html>
